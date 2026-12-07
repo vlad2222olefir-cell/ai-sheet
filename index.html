@@ -4,132 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ИИ шпаргалка — промпты для учёбы</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3df5"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2f6b59"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <style>
-:root{--bg:#f6f5ff;--card:#fff;--tx:#1b1b2f;--mut:#63637a;--ac:#5b3df5;--ac2:#ece8ff;--bd:#e4e1f5;--ok:#1f8a4c;--bad:#d63b3b;--g:linear-gradient(135deg,#5b3df5,#d946ef);color-scheme:light}
-:root[data-theme="dark"]{--bg:#14141f;--card:#1e1e2d;--tx:#f1f0fa;--mut:#a5a4bd;--ac:#a495ff;--ac2:#2b2748;--bd:#32304a;--ok:#5fd18a;--bad:#ff7b7b;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14141f;--card:#1e1e2d;--tx:#f1f0fa;--mut:#a5a4bd;--ac:#a495ff;--ac2:#2b2748;--bd:#32304a;--ok:#5fd18a;--bad:#ff7b7b;color-scheme:dark}}
+:root{--bg:#edf0e8;--card:#f4f6ef;--tx:#1d2220;--mut:#566059;--ac:#2f6b59;--ac2:#d3e8dc;--bd:#c3d0c6;--on:#fff;--ok:#1f8a4c;--bad:#d63b3b;--g:var(--ac);color-scheme:light}
+:root[data-theme="dark"]{--bg:#111614;--card:#171d1b;--tx:#ecefec;--mut:#9ba6a0;--ac:#8fd3b6;--ac2:#1d3a30;--bd:#2c3a34;--on:#111315;--ok:#5fd18a;--bad:#ff7b7b;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111614;--card:#171d1b;--tx:#ecefec;--mut:#9ba6a0;--ac:#8fd3b6;--ac2:#1d3a30;--bd:#2c3a34;--on:#111315;--ok:#5fd18a;--bad:#ff7b7b;color-scheme:dark}}
 *{box-sizing:border-box}
 html{scroll-padding-top:70px}
 body{margin:0;background:var(--wp,linear-gradient(transparent,transparent)),var(--bg);background-attachment:fixed;color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
-header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding-top:env(safe-area-inset-top,0)}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:2px solid var(--bd);padding-top:env(safe-area-inset-top,0)}
 .hw{max-width:1000px;margin:auto;padding:8px 12px;display:flex;align-items:center;gap:6px}
 nav{flex:1;min-width:0;position:relative;display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none;cursor:grab;padding:2px}
 nav::-webkit-scrollbar{display:none}nav.drag{cursor:grabbing;user-select:none}nav a{-webkit-user-drag:none}
-.logo{font-weight:800;white-space:nowrap;flex:none;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-nav a{padding:7px 12px;border-radius:99px;color:var(--mut);text-decoration:none;white-space:nowrap;font-size:14px}
+.logo{font-weight:800;white-space:nowrap;flex:none;color:var(--ac)}
+nav a{padding:7px 12px;border-radius:3px;color:var(--mut);text-decoration:none;white-space:nowrap;font-size:14px}
 nav a.on{background:var(--ac2);color:var(--ac);font-weight:700}
-.mb{width:40px;height:40px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 9px;cursor:pointer;border-radius:12px;flex:none}.mb:hover{background:var(--ac2)}.mb i{height:3px;border-radius:3px;background:var(--tx);display:block}
+.mb{width:40px;height:40px;border:0;background:none;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:0 9px;cursor:pointer;border-radius:4px;flex:none}.mb i{height:3px;border-radius:3px;background:var(--tx);display:block}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}.ov.open{opacity:1;pointer-events:auto}
-.dr{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);background:var(--card);z-index:40;transform:translateX(-104%);transition:transform .25s;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;display:flex;flex-direction:column;gap:2px;overflow:auto;box-shadow:6px 0 30px rgba(0,0,0,.25)}.dr.open{transform:none}
-.dr a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;color:var(--tx);text-decoration:none}.dr a.on{background:var(--ac2);color:var(--ac);font-weight:700}
+.dr{position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);background:var(--card);z-index:40;transform:translateX(-104%);transition:transform .25s;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 14px;display:flex;flex-direction:column;gap:2px;overflow:auto}.dr.open{transform:none}
+.dr a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:4px;color:var(--tx);text-decoration:none}.dr a.on{background:var(--ac2);color:var(--ac);font-weight:700}
 .drh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .ib{border:0;background:var(--ac2);color:var(--ac);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
-.dbtn{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:12px;font:inherit;cursor:pointer;margin-top:auto}
-.tp{position:fixed;right:0;bottom:0;width:min(400px,100%);max-height:86vh;overflow:auto;background:var(--card);z-index:40;border-radius:20px 20px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(106%);transition:transform .28s;box-shadow:0 -8px 30px rgba(0,0,0,.25)}.tp.open{transform:none}
+.dbtn{border:2px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:4px;padding:12px;font:inherit;cursor:pointer;margin-top:auto}
+.tp{position:fixed;right:0;bottom:0;width:min(400px,100%);max-height:86vh;overflow:auto;background:var(--card);z-index:40;border-radius:4px 4px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(106%);transition:transform .28s}.tp.open{transform:none}
 .tp h4{margin:16px 0 8px;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
-.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px 4px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.seg .on{border-color:var(--ac);background:var(--ac2);color:var(--ac);font-weight:700}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px 4px;border-radius:4px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;font-size:14px;cursor:pointer}.seg .on{border-color:var(--ac);background:var(--ac2);color:var(--ac);font-weight:700}
 .sw{display:flex;gap:10px;flex-wrap:wrap}.sw button{width:40px;height:40px;border-radius:50%;border:3px solid transparent;cursor:pointer}.sw .on{border-color:var(--tx)}
-.wps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wps button{border:2px solid var(--bd);border-radius:12px;height:66px;cursor:pointer;color:var(--tx);font:inherit;font-size:11px;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding:4px}.wps .on{border-color:var(--ac)}
+.wps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.wps button{border:2px solid var(--bd);border-radius:4px;height:66px;cursor:pointer;color:var(--tx);font:inherit;font-size:11px;font-weight:600;display:flex;align-items:flex-end;justify-content:center;padding:4px}.wps .on{border-color:var(--ac)}
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;z-index:20}
-.fb{width:48px;height:48px;border-radius:50%;border:1px solid var(--bd);background:var(--card);box-shadow:0 4px 14px rgba(0,0,0,.2);font-size:22px;cursor:pointer}
-.fg textarea{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
-.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--card);border:1px solid var(--ac);color:var(--tx);padding:10px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:60;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
-.bdg{text-align:center}.bdg.lock{opacity:.4;filter:grayscale(1)}.bdg .ico{font-size:38px}
+.fb{width:48px;height:48px;border-radius:50%;border:2px solid var(--bd);background:var(--card);font-size:22px;cursor:pointer}
+.fg textarea{padding:10px;border-radius:4px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;resize:vertical}
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top,0px));transform:translate(-50%,-20px);background:var(--card);border:2px solid var(--ac);color:var(--tx);padding:10px 16px;border-radius:4px;opacity:0;pointer-events:none;transition:.3s;z-index:60;text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
 footer a{color:var(--ac);font-weight:700;text-decoration:none}
-@media print{header,.fab,.ov,.dr,.tp,footer,.noprint,.sub,.toast{display:none!important}body{background:#fff!important;color:#000!important}section{display:none!important}#print{display:block!important}#print .card{border:1px solid #999;background:#fff;color:#000}}
+.abh{text-align:center;padding:8px 0 20px;margin-bottom:18px;border-bottom:2px solid var(--bd)}.abh b{display:block;font-size:22px}.abh span{color:var(--mut)}
+.abt h3{margin:18px 0 4px;font-size:17px}.abt p{margin:0;color:var(--mut)}.abt .btn{margin-top:14px}
+#about .ava{background:var(--ac2);color:var(--ac)}
+.sk{background:var(--ac2);border-radius:4px;height:14px;margin:9px 0;animation:pl 1.1s ease-in-out infinite alternate}@keyframes pl{from{opacity:.45}to{opacity:1}}
+.dr{border-right:2px solid var(--bd)}.tp{border-top:2px solid var(--bd)}
+.demo input{width:100%;padding:11px 14px;border-radius:4px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:10px 0}
+.demo pre{white-space:pre-wrap;font:inherit;margin:10px 0 0;min-height:40px}.demo .q{color:var(--mut);font-size:14px}.demo .note{color:var(--mut);font-size:13px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+@media (hover:hover){a.card:hover,.chip:hover,.fb:hover,.dbtn:hover{border-color:var(--ac)}
+nav a:hover:not(.on),.dr a:hover:not(.on),.mb:hover,.cp:hover,.ib:hover{background:var(--ac2)}
+.fav:hover{border-color:var(--ac);color:var(--ac)}.btn:hover{opacity:.85}.chip:hover:not(.on){color:var(--ac)}.dr a:hover,nav a:hover{color:var(--ac)}}
 main{max-width:1000px;margin:auto;padding:24px 16px 50px}
 section{display:none}section.on{display:block;animation:f .3s}
 @keyframes f{from{opacity:0;transform:translateY(6px)}}
 h2{font-size:28px;margin:0 0 6px}
 .sub{color:var(--mut);margin:0 0 18px}
-.hero{background:var(--g);color:#fff;border-radius:22px;padding:34px 24px;margin-bottom:22px}
-.hero h1{font-size:clamp(26px,5.5vw,40px);line-height:1.15;margin:0 0 10px}
-.hero p{margin:0 0 18px;font-size:17px;opacity:.92;max-width:600px}
-.btn{display:inline-block;background:#fff;color:var(--bt,#5b3df5);border:0;padding:11px 20px;border-radius:12px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
+.hero{background:var(--ac2);padding:30px 22px 22px;margin-bottom:26px;border:2px solid var(--bd)}
+.hero h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:0 0 12px;max-width:720px}
+.hero p{margin:0 0 20px;font-size:17px;max-width:600px}.hero .btn{background:var(--ac);color:var(--on)}.hero .btn.o{background:transparent;color:var(--ac);border:2px solid var(--ac)}.hero .stats{margin-top:22px;gap:34px}.hero .stats b{color:var(--ac)}.hero .stats span{color:var(--mut);opacity:1}
+.btn{display:inline-block;background:var(--card);color:var(--bt,#2f6b59);border:0;padding:11px 20px;border-radius:4px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:0 8px 8px 0}
 .btn.o{background:transparent;color:#fff;border:2px solid #fff}
 .stats{display:flex;gap:22px;margin-top:10px;flex-wrap:wrap}
 .stats b{display:block;font-size:26px}.stats span{font-size:13px;opacity:.85}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:0 0 22px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin:0 0 22px}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:4px;padding:16px}
 .card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
-a.card{text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
-a.card:hover{transform:translateY(-3px);border-color:var(--ac)}
+a.card{text-decoration:none;color:inherit}
+
 .ico{font-size:28px;display:block;margin-bottom:6px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
-.chip.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
-input[type=search]{width:100%;padding:12px 16px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
-.tag{font-size:12px;color:var(--ac);background:var(--ac2);padding:2px 10px;border-radius:99px;white-space:nowrap}
-pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
+.chip{border:2px solid var(--bd);background:var(--card);color:var(--tx);padding:6px 14px;border-radius:3px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+input[type=search]{width:100%;padding:12px 16px;border-radius:4px;border:2px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.tag{font-size:12px;color:var(--ac);background:var(--ac2);padding:2px 10px;border-radius:3px;white-space:nowrap}
+pre{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border:2px solid var(--bd);border-radius:4px;padding:12px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:10px 0}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cp{border:1px solid var(--ac);background:none;color:var(--ac);border-radius:9px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.cp{border:2px solid var(--ac);background:none;color:var(--ac);border-radius:4px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
 .cp.done{color:var(--ok);border-color:var(--ok)}
 .pl{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 .pl .card{display:flex;flex-direction:column}.pl pre{flex:1}
 .steps{counter-reset:s;list-style:none;padding:0}
 .steps li{counter-increment:s;position:relative;padding:4px 0 14px 46px}
-.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--g);color:var(--on);display:grid;place-items:center;font-weight:700}
 .bad{border-left:5px solid var(--bad)}.good{border-left:5px solid var(--ok)}
 .formula{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 22px}
-.formula span{background:var(--ac2);color:var(--ac);padding:8px 14px;border-radius:12px;font-weight:600}
-details{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.formula span{background:var(--ac2);color:var(--ac);padding:8px 14px;border-radius:4px;font-weight:600}
+details{background:var(--card);border:2px solid var(--bd);border-radius:4px;padding:12px 16px;margin-bottom:10px}
 summary{font-weight:600;cursor:pointer}details p{margin:8px 0 0;color:var(--mut)}
 .ph{display:flex;gap:8px;flex-wrap:wrap}
 .ph .cp{background:var(--card)}
 h3.s{margin:24px 0 10px}
 footer{text-align:center;color:var(--mut);font-size:13px;padding:24px 16px}
-.fav{background:none;border:0;font-size:20px;cursor:pointer;padding:0 0 0 6px;color:var(--mut);vertical-align:middle}.fav.on{color:#f5a623}
-.school{background:var(--g);color:#fff;border-radius:22px;padding:28px 20px;text-align:center;margin-bottom:22px}
+.fav{background:none;border:2px solid var(--bd);border-radius:4px;font:inherit;font-size:13px;cursor:pointer;padding:3px 10px;color:var(--mut);margin-left:6px}.fav.on{color:var(--ac);border-color:var(--ac)}
+.school{background:var(--g);color:#fff;border-radius:4px;padding:28px 20px;text-align:center;margin-bottom:22px}
 .school b{display:block;font-size:24px;margin:4px 0}.school span{opacity:.9}
 .team{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .team .card{text-align:center}.team h3{margin:0}.team p{margin-top:2px}
-.ava{width:68px;height:68px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 10px}
+.ava{width:68px;height:68px;border-radius:50%;background:var(--g);color:var(--on);display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 10px}
 .fg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 label{font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
-.fg input,.fg select,.fg textarea,#exd{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+.fg input,.fg select,.fg textarea,#exd{padding:10px;border-radius:4px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
 label.ck{flex-direction:row;align-items:center;gap:10px;color:var(--tx);font-size:15px;margin:6px 0}
-label.ck input{width:20px;height:20px;padding:0}
-.bar{height:10px;background:var(--ac2);border-radius:99px;overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+label.ck input{appearance:none;-webkit-appearance:none;width:24px;height:24px;flex:none;margin:0;padding:0;border:2px solid var(--ac);border-radius:6px;background:var(--card);display:grid;place-content:center;cursor:pointer}
+label.ck input::after{content:"";width:12px;height:7px;border-left:3px solid var(--on);border-bottom:3px solid var(--on);transform:translateY(-1px) rotate(-45deg);opacity:0}
+label.ck input:checked{background:var(--ac)}label.ck input:checked::after{opacity:1}
+label.ck input:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.bar{height:10px;background:var(--ac2);border-radius:3px;overflow:hidden;margin:12px 0 8px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
 .ava{overflow:hidden}.ava img{width:100%;height:100%;object-fit:cover}
 nav{cursor:auto;justify-content:flex-end}
-@media (max-width:480px){.nt,.lt{display:none}nav{justify-content:space-around}nav a{font-size:20px;padding:6px 12px}}
+@media (max-width:480px){.logo{display:none}nav{gap:0}nav a{font-size:13px;padding:7px 7px}}
 </style>
 </head>
 <body>
 <header><div class="hw">
 <button class="mb" id="mb" aria-label="Меню"><i></i><i></i><i></i></button>
-<a class="logo" href="#home" style="text-decoration:none;font-size:18px">🧠<span class="lt"> ИИ шпаргалка</span></a>
-<nav id="nav"><a href="#home" data-p="home" title="Главная">🏠<span class="nt"> Главная</span></a><a href="#fav" data-p="fav" title="Избранное">⭐<span class="nt"> Избранное</span></a><a href="#faq" data-p="faq" title="Вопросы">❓<span class="nt"> Вопросы</span></a><a href="#about" data-p="about" title="О проекте">ℹ️<span class="nt"> О проекте</span></a></nav>
+<a class="logo" href="#home" style="text-decoration:none;font-size:18px"><span class="lt"> ИИ шпаргалка</span></a>
+<nav id="nav"><a href="#home" data-p="home" title="Главная"><span class="nt"> Главная</span></a><a href="#fav" data-p="fav" title="Избранное"><span class="nt"> Избранное</span></a><a href="#faq" data-p="faq" title="Вопросы"><span class="nt"> Вопросы</span></a><a href="#about" data-p="about" title="О проекте"><span class="nt"> О проекте</span></a></nav>
 </div></header>
 <div class="ov" id="ov"></div>
-<aside class="dr" id="dr"><div class="drh"><b>🧠 ИИ шпаргалка</b><button class="ib" id="drx" aria-label="Закрыть">✕</button></div><input type="search" id="gs" placeholder="🔍 Поиск по сайту" style="margin-bottom:8px"><div id="gsr"></div><div id="drl"></div><button class="dbtn" id="inst" style="display:none">📲 Установить как приложение</button><button class="dbtn" id="drth" style="margin-top:8px">🎨 Оформление</button></aside>
-<aside class="tp" id="tp"><div class="drh"><b>🎨 Оформление</b><button class="ib" id="tpx" aria-label="Закрыть">✕</button></div>
+<aside class="dr" id="dr"><div class="drh"><b>ИИ шпаргалка</b><button class="ib" id="drx" aria-label="Закрыть">✕</button></div><input type="search" id="gs" placeholder="Поиск по сайту" style="margin-bottom:8px"><div id="gsr"></div><div id="drl"></div><button class="dbtn" id="inst" style="display:none">Установить как приложение</button><button class="dbtn" id="drth" style="margin-top:8px">Оформление</button></aside>
+<aside class="tp" id="tp"><div class="drh"><b>Оформление</b><button class="ib" id="tpx" aria-label="Закрыть">✕</button></div>
 <h4>Режим</h4><div class="seg" id="seg"></div>
 <h4>Цвет</h4><div class="sw" id="sw"></div>
 <h4>Обои</h4><div class="wps" id="wps"></div>
 <button class="dbtn" id="rst" style="width:100%;margin-top:16px">Сбросить оформление</button></aside>
-<div class="fab"><button class="fb" id="fq" title="Светлая или тёмная тема" aria-label="Светлая или тёмная тема">🌓</button><button class="fb" id="fp" title="Оформление" aria-label="Оформление">🎨</button></div>
+<div class="fab"><button class="fb" id="fq" title="Светлая или тёмная тема" aria-label="Светлая или тёмная тема">◐</button><button class="fb" id="fp" title="Оформление" aria-label="Оформление">Aa</button></div>
 <div class="toast" id="toast"></div>
 <main>
 
 <section id="home">
 <div class="hero">
 <h1>Учись с ИИ умнее: готовые промпты для школы</h1>
-<p>Скопируй, подставь свою тему и получи план сочинения, конспект, тест или понятное объяснение. ИИ здесь репетитор, а не списывалка.</p>
-<a class="btn" href="#prompts">Смотреть промпты</a>
+<p>Скопируй, подставь свою тему и получи план сочинения, конспект, тест или понятное объяснение. ИИ здесь играет роль репетитора.</p>
+<a class="btn" href="#prompts">Смотреть промпты</a><button class="btn o" id="tryb">Попробовать вживую</button>
 <div class="stats"><div><b id="n1">0</b><span>промптов</span></div><div><b id="n2">0</b><span>категорий</span></div><div><b>0 ₽</b><span>бесплатно</span></div></div>
 </div>
-<h3 class="s">💡 Промпт дня</h3><div id="pod"></div>
+<h3 class="s" id="dwrap">Попробуй вживую</h3>
+<div class="card demo"><div class="chips" id="dk"></div><input id="dt" value="Образ Печорина" aria-label="Тема"><button class="btn" id="dgo" style="background:var(--ac);color:var(--on)">Показать пример ответа</button>
+<div id="dout"></div></div>
+<h3 class="s">Промпт дня</h3><div id="pod"></div><button class="btn" id="rnd" style="background:var(--ac);color:var(--on)">Другой промпт</button>
 <h3 class="s">Что здесь есть</h3>
 <div class="grid" id="cats"></div>
 <div class="grid">
-<a class="card" href="#how"><span class="ico">🧭</span><h3>Как пользоваться</h3><p>Формула хорошего промпта и фразы-улучшалки.</p></a>
-<a class="card" href="#honesty"><span class="ico">🤝</span><h3>Учиться честно</h3><p>Как не списывать и проверять факты.</p></a>
-<a class="card" href="#teachers"><span class="ico">🍎</span><h3>Учителям и родителям</h3><p>Идеи заданий и правила безопасности.</p></a>
-<a class="card" href="#tools"><span class="ico">🛠</span><h3>Конструктор промптов</h3><p>Заполни поля и получи готовый промпт. Проверь свой промпт.</p></a>
-<a class="card" href="#exam"><span class="ico">🎯</span><h3>Подготовка к экзаменам</h3><p>Таймер до экзамена и планы на неделю, месяц, три месяца.</p></a>
+<a class="card" href="#how"><h3>Как пользоваться</h3><p>Формула хорошего промпта и фразы-улучшалки.</p></a>
+<a class="card" href="#honesty"><h3>Учиться честно</h3><p>Как не списывать и проверять факты.</p></a>
+<a class="card" href="#teachers"><h3>Учителям и родителям</h3><p>Идеи заданий и правила безопасности.</p></a>
+<a class="card" href="#tools"><h3>Конструктор промптов</h3><p>Заполни поля и получи готовый промпт. Проверь свой промпт.</p></a>
+<a class="card" href="#exam"><h3>Подготовка к экзаменам</h3><p>Таймер до экзамена и планы на неделю, месяц, три месяца.</p></a>
 </div>
 </section>
 
@@ -143,7 +158,7 @@ nav{cursor:auto;justify-content:flex-end}
 </section>
 
 <section id="tools">
-<h2>🛠 Конструктор промптов</h2>
+<h2>Конструктор промптов</h2>
 <p class="sub">Заполни поля и получи готовый промпт. Скопируй его в чат с ИИ.</p>
 <div class="card" id="bld"><div class="fg">
 <label>Класс<select id="b1"><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option selected>10</option><option>11</option></select></label>
@@ -154,13 +169,13 @@ nav{cursor:auto;justify-content:flex-end}
 </div>
 <label class="ck"><input type="checkbox" id="b6" checked> Не давать готовый ответ, помогать подсказками</label>
 <pre id="bout"></pre><button class="cp" id="bcp">Копировать</button></div>
-<h2 style="margin-top:34px">🩺 Помощник по ошибкам</h2>
+<h2 style="margin-top:34px">Помощник по ошибкам</h2>
 <p class="sub">Вставь задание и свой ответ, получи промпт для разбора.</p>
 <div class="card"><div class="fg"><label>Задание<textarea id="e1" rows="3" placeholder="Условие или вопрос"></textarea></label><label>Мой ответ<textarea id="e2" rows="3" placeholder="Что у тебя получилось"></textarea></label></div><pre id="eout"></pre><button class="cp" id="ecp">Копировать</button></div>
-<h2 style="margin-top:34px">📝 Подготовь меня к контрольной</h2>
+<h2 style="margin-top:34px">Подготовь меня к контрольной</h2>
 <p class="sub">Четыре шага по порядку: объяснение, карточки, тест, работа над ошибками.</p>
 <div class="card"><div class="fg"><label>Предмет<input id="c1" placeholder="например, биология"></label><label>Тема контрольной<input id="c2" placeholder="например, клетка"></label></div><div id="cout"></div></div>
-<h2 style="margin-top:34px">✅ Хороший ли у тебя промпт?</h2>
+<h2 style="margin-top:34px">Хороший ли у тебя промпт?</h2>
 <p class="sub">Отметь, что есть в твоём промпте.</p>
 <div class="card">
 <label class="ck"><input type="checkbox" class="qz"> Указан класс или уровень</label>
@@ -171,49 +186,46 @@ nav{cursor:auto;justify-content:flex-end}
 <label class="ck"><input type="checkbox" class="qz"> Есть пример или исходный текст</label>
 <div class="bar"><i id="qbar" style="width:0"></i></div><b id="qres">Отметь пункты выше</b>
 </div>
-<h2 style="margin-top:34px">🍅 Помодоро-таймер</h2>
+<h2 style="margin-top:34px">Помодоро-таймер</h2>
 <p class="sub">25 минут работы, 5 минут отдыха.</p>
-<div class="card" style="text-align:center"><div id="pmode" style="color:var(--mut)">Работа</div><div id="pt" style="font-size:56px;font-weight:800">25:00</div><button class="cp" id="pgo">▶ Старт</button> <button class="cp" id="prs">↺ Сброс</button></div>
+<div class="card" style="text-align:center"><div id="pmode" style="color:var(--mut)">Работа</div><div id="pt" style="font-size:56px;font-weight:800">25:00</div><button class="cp" id="pgo">Старт</button> <button class="cp" id="prs">Сброс</button></div>
 </section>
 
 <section id="exam">
-<h2>🎯 Подготовка к экзаменам</h2>
+<h2>Подготовка к экзаменам</h2>
 <p class="sub">Выбери дату и следуй плану. Промпты скопируй в чат с ИИ.</p>
 <div class="card"><label>Дата экзамена<input type="date" id="exd"></label><p id="exleft" style="margin:10px 0 0;font-weight:700"></p></div>
 <h3 class="s">Планы по срокам</h3>
 <div class="grid">
-<div class="card"><h3>⏱ Одна неделя</h3><p>Только слабые места и практика.</p><pre>До экзамена неделя, предмет [предмет]. Составь план по дням: утром повторение слабых тем, днём практика заданий, вечером 20 минут разбора ошибок. Добавь время на отдых.</pre><button class="cp" data-t="До экзамена неделя, предмет [предмет]. Составь план по дням: утром повторение слабых тем, днём практика заданий, вечером 20 минут разбора ошибок. Добавь время на отдых.">Копировать</button></div>
-<div class="card"><h3>📅 Один месяц</h3><p>Теория, практика, пробники.</p><pre>До экзамена месяц, предмет [предмет], занимаюсь [часов] в неделю. Составь план на 4 недели: недели 1-2 теория по темам, неделя 3 практика, неделя 4 пробные варианты и работа над ошибками.</pre><button class="cp" data-t="До экзамена месяц, предмет [предмет], занимаюсь [часов] в неделю. Составь план на 4 недели: недели 1-2 теория по темам, неделя 3 практика, неделя 4 пробные варианты и работа над ошибками.">Копировать</button></div>
-<div class="card"><h3>🗓 Три месяца</h3><p>Спокойная подготовка с запасом.</p><pre>До экзамена 3 месяца, предмет [предмет]. Мой уровень: [уровень]. Составь план по месяцам: 1 месяц база, 2 месяц практика по типам заданий, 3 месяц пробные варианты. Раз в неделю повторение пройденного.</pre><button class="cp" data-t="До экзамена 3 месяца, предмет [предмет]. Мой уровень: [уровень]. Составь план по месяцам: 1 месяц база, 2 месяц практика по типам заданий, 3 месяц пробные варианты. Раз в неделю повторение пройденного.">Копировать</button></div>
+<div class="card"><h3>Одна неделя</h3><p>Только слабые места и практика.</p><pre>До экзамена неделя, предмет [предмет]. Составь план по дням: утром повторение слабых тем, днём практика заданий, вечером 20 минут разбора ошибок. Добавь время на отдых.</pre><button class="cp" data-t="До экзамена неделя, предмет [предмет]. Составь план по дням: утром повторение слабых тем, днём практика заданий, вечером 20 минут разбора ошибок. Добавь время на отдых.">Копировать</button></div>
+<div class="card"><h3>Один месяц</h3><p>Теория, практика, пробники.</p><pre>До экзамена месяц, предмет [предмет], занимаюсь [часов] в неделю. Составь план на 4 недели: недели 1-2 теория по темам, неделя 3 практика, неделя 4 пробные варианты и работа над ошибками.</pre><button class="cp" data-t="До экзамена месяц, предмет [предмет], занимаюсь [часов] в неделю. Составь план на 4 недели: недели 1-2 теория по темам, неделя 3 практика, неделя 4 пробные варианты и работа над ошибками.">Копировать</button></div>
+<div class="card"><h3>Три месяца</h3><p>Спокойная подготовка с запасом.</p><pre>До экзамена 3 месяца, предмет [предмет]. Мой уровень: [уровень]. Составь план по месяцам: 1 месяц база, 2 месяц практика по типам заданий, 3 месяц пробные варианты. Раз в неделю повторение пройденного.</pre><button class="cp" data-t="До экзамена 3 месяца, предмет [предмет]. Мой уровень: [уровень]. Составь план по месяцам: 1 месяц база, 2 месяц практика по типам заданий, 3 месяц пробные варианты. Раз в неделю повторение пройденного.">Копировать</button></div>
 </div>
 <h3 class="s">Советы</h3>
 <div class="grid">
-<div class="card"><h3>😴 Сон и отдых</h3><p>Не отказывайся от сна ради зубрёжки: память работает ночью.</p></div>
-<div class="card"><h3>🔁 Повторяй</h3><p>Возвращайся к теме через день, неделю и месяц.</p></div>
-<div class="card"><h3>📝 Работа над ошибками</h3><p>Записывай ошибки и проси ИИ дать похожие задания.</p></div>
+<div class="card"><h3>Сон и отдых</h3><p>Не отказывайся от сна ради зубрёжки: память работает ночью.</p></div>
+<div class="card"><h3>Повторяй</h3><p>Возвращайся к теме через день, неделю и месяц.</p></div>
+<div class="card"><h3>Работа над ошибками</h3><p>Записывай ошибки и проси ИИ дать похожие задания.</p></div>
 </div>
 </section>
 
 <section id="fav">
-<h2>⭐ Избранное</h2>
+<h2>Избранное</h2>
 <p class="sub">Промпты, которые ты отметил звёздочкой. Они сохраняются на этом устройстве.</p>
-<p><button class="cp" id="fexp">⬇ Скачать избранное (.txt)</button></p>
+<p><button class="cp" id="fexp">Скачать избранное (.txt)</button></p>
 <div class="pl" id="flist"></div>
 </section>
 
-<section id="gloss"><h2>📖 Словарь терминов ИИ</h2><p class="sub">Короткие определения слов, которые встречаются рядом с нейросетями.</p><div class="grid" id="gl"></div></section>
+<section id="gloss"><h2>Словарь терминов ИИ</h2><p class="sub">Короткие определения слов, которые встречаются рядом с нейросетями.</p><div class="grid" id="gl"></div></section>
 
-<section id="ach"><h2>🏆 Достижения</h2><p class="sub" id="achs"></p><div class="grid" id="bdg"></div></section>
 
-<section id="results"><h2>📊 Результаты</h2><p class="sub">Итоги опроса одноклассников и статистика сайта.</p><div id="sv"></div><h3 class="s">Статистика сайта</h3><div class="grid" id="st"></div></section>
 
-<section id="print"><h2>🖨 Версия для печати</h2><p class="sub">Шпаргалка на один лист с главными промптами.</p><button class="btn noprint" style="background:var(--ac);color:#fff" onclick="window.print()">🖨 Печать</button><div class="card" id="psheet" style="margin-top:14px"></div></section>
 
-<section id="making"><h2>🛠 Как мы делали проект</h2><p class="sub">Рассказываем честно, как создавался сайт.</p>
-<div class="card good"><span class="ico">🎨</span><h3>Оформление сайта</h3><p>ИИ помог нам создать оформление сайта: дизайн, цвета, тёмную тему, обои, меню и расположение блоков.</p></div>
+<section id="making"><h2>Как мы делали проект</h2><p class="sub">Рассказываем честно, как создавался сайт.</p>
+<div class="card good"><h3>Оформление сайта</h3><p>ИИ помог нам создать оформление сайта: дизайн, цвета, тёмную тему, обои, меню и расположение блоков.</p></div>
 <div class="grid" style="margin-top:12px">
-<div class="card"><span class="ico">🤝</span><h3>Честно про ИИ</h3><p>Мы открыто говорим, что использовали ИИ, так же как призываем делать это на странице «Честно».</p></div>
-<div class="card"><span class="ico">🔍</span><h3>Проверка</h3><p>Ответам ИИ нельзя доверять без проверки. Это относится и к нашему сайту: сверяйтесь с учебником.</p></div>
+<div class="card"><h3>Честно про ИИ</h3><p>Мы открыто говорим, что использовали ИИ, так же как призываем делать это на странице «Честно».</p></div>
+<div class="card"><h3>Проверка</h3><p>Ответам ИИ нельзя доверять без проверки. Это относится и к нашему сайту: сверяйтесь с учебником.</p></div>
 </div></section>
 
 <section id="how">
@@ -227,8 +239,8 @@ nav{cursor:auto;justify-content:flex-end}
 </ol>
 <h3 class="s">Формула хорошего промпта</h3>
 <div class="formula"><span>Кто ты</span><span>Что нужно</span><span>Тема</span><span>Формат</span><span>Ограничения</span></div>
-<div class="card bad">❌ «Напиши сочинение про Печорина».</div><br>
-<div class="card good">✅ «Я ученик 9 класса. Составь план сочинения «Печорин: герой или антигерой?»: вступление, 3 аргумента с цитатами, вывод. Только план, без готового текста».</div>
+<div class="card bad">«Напиши сочинение про Печорина».</div><br>
+<div class="card good">«Я ученик 9 класса. Составь план сочинения «Печорин: герой или антигерой?»: вступление, 3 аргумента с цитатами, вывод. Только план, без готового текста».</div>
 <h3 class="s">Примеры: до и после</h3>
 <div id="ex"></div>
 <h3 class="s">Фразы-улучшалки (нажми, чтобы скопировать)</h3>
@@ -237,14 +249,14 @@ nav{cursor:auto;justify-content:flex-end}
 
 <section id="honesty">
 <h2>Учиться честно</h2>
-<p class="sub">ИИ полезен, когда ты думаешь вместе с ним, а не вместо себя.</p>
+<p class="sub">ИИ полезен, когда ты думаешь вместе с ним.</p>
 <div class="grid">
-<div class="card"><span class="ico">🧩</span><h3>Проси план, не текст</h3><p>Пиши сам по плану: так ты тренируешься, и работа звучит как твоя.</p></div>
-<div class="card"><span class="ico">💬</span><h3>Проси подсказки</h3><p>«Не давай ответ, дай подсказку к следующему шагу».</p></div>
-<div class="card"><span class="ico">🔍</span><h3>Проверяй факты</h3><p>ИИ может выдумать цитаты, даты, книги и ссылки. Сверяйся с учебником.</p></div>
-<div class="card"><span class="ico">📏</span><h3>Следуй правилам</h3><p>Если учитель запретил ИИ для задания, не используй его там.</p></div>
-<div class="card"><span class="ico">🔒</span><h3>Береги личное</h3><p>Не отправляй ИИ адрес, телефон, пароли и данные одноклассников.</p></div>
-<div class="card"><span class="ico">🧠</span><h3>Сначала думай сам</h3><p>Попробуй решить сам 5 минут, потом спрашивай. Запоминается лучше.</p></div>
+<div class="card"><h3>Начни с плана</h3><p>Пиши сам по плану: так ты тренируешься, и работа звучит как твоя.</p></div>
+<div class="card"><h3>Проси подсказки</h3><p>«Не давай ответ, дай подсказку к следующему шагу».</p></div>
+<div class="card"><h3>Проверяй факты</h3><p>ИИ может выдумать цитаты, даты, книги и ссылки. Сверяйся с учебником.</p></div>
+<div class="card"><h3>Следуй правилам</h3><p>Если учитель запретил ИИ для задания, не используй его там.</p></div>
+<div class="card"><h3>Береги личное</h3><p>Не отправляй ИИ адрес, телефон, пароли и данные одноклассников.</p></div>
+<div class="card"><h3>Сначала думай сам</h3><p>Попробуй решить сам 5 минут, потом спрашивай. Запоминается лучше.</p></div>
 </div>
 <h3 class="s">Как проверить ответ ИИ</h3>
 <ol class="steps"><li>Найди ту же информацию в учебнике или на сайте энциклопедии.</li><li>Попроси: «Укажи, в чём ты не уверен».</li><li>Для цитат и дат проверяй оригинал: они чаще всего выдуманы.</li><li>Если ответы расходятся, спроси учителя.</li></ol>
@@ -254,11 +266,11 @@ nav{cursor:auto;justify-content:flex-end}
 <h2>Учителям и родителям</h2>
 <p class="sub">Как использовать ИИ с пользой и без вреда.</p>
 <div class="grid">
-<div class="card"><h3>📋 Задание «Найди ошибку ИИ»</h3><p>Ученики просят ИИ объяснить тему, затем ищут в ответе неточности и исправляют.</p></div>
-<div class="card"><h3>🗣 Диалог с «репетитором»</h3><p>Ученик приносит в класс переписку и объясняет, чему научился.</p></div>
-<div class="card"><h3>✍️ План, потом текст</h3><p>ИИ можно использовать только для плана, а сочинение пишется от руки.</p></div>
-<div class="card"><h3>⚖️ Правила класса</h3><p>Договоритесь, где ИИ разрешён, и просите указывать, как он использовался.</p></div>
-<div class="card"><h3>👨‍👩‍👧 Для родителей</h3><p>Интересуйтесь, о чём ребёнок спрашивает ИИ, и обсуждайте проверку фактов.</p></div>
+<div class="card"><h3>Задание «Найди ошибку ИИ»</h3><p>Ученики просят ИИ объяснить тему, затем ищут в ответе неточности и исправляют.</p></div>
+<div class="card"><h3>Диалог с «репетитором»</h3><p>Ученик приносит в класс переписку и объясняет, чему научился.</p></div>
+<div class="card"><h3>План, потом текст</h3><p>ИИ можно использовать только для плана, а сочинение пишется от руки.</p></div>
+<div class="card"><h3>Правила класса</h3><p>Договоритесь, где ИИ разрешён, и просите указывать, как он использовался.</p></div>
+<div class="card"><h3>Для родителей</h3><p>Интересуйтесь, о чём ребёнок спрашивает ИИ, и обсуждайте проверку фактов.</p></div>
 </div>
 </section>
 
@@ -269,28 +281,28 @@ nav{cursor:auto;justify-content:flex-end}
 <details><summary>ИИ может ошибаться?</summary><p>Да, особенно в цитатах, датах, сложной математике и ссылках на источники.</p></details>
 <details><summary>Можно ли сдавать текст ИИ как свой?</summary><p>Нет. Используй ИИ как репетитора: для плана, объяснения и проверки.</p></details>
 <details><summary>Можно ли писать на русском?</summary><p>Да, современные ИИ хорошо понимают русский.</p></details>
-<details><summary>Как установить сайт как приложение?</summary><p>В Chrome нажмите «Установить как приложение» в меню сайта. В Safari на iPhone: «Поделиться» → «На экран Домой».</p></details>
+<details><summary>Как установить сайт как приложение?</summary><p>В Chrome нажмите «Установить как приложение» в меню сайта. В Safari на iPhone: «Поделиться», затем «На экран Домой».</p></details>
 <details><summary>Это бесплатно?</summary><p>Сайт бесплатный. У чат-ботов есть бесплатные версии с ограничениями.</p></details>
-<p><a class="btn sug" style="background:var(--ac);color:#fff" href="mailto:vlad2222olefir@gmail.com?subject=Промпт%20для%20ИИ%20шпаргалки">✉️ Предложить свой промпт</a></p>
+<p><a class="btn sug" style="background:var(--ac);color:var(--on)" href="mailto:vlad2222olefir@gmail.com?subject=Промпт%20для%20ИИ%20шпаргалки">Предложить свой промпт</a></p>
 </section>
 
 <section id="about">
-<div class="school"><span id="logo" style="font-size:42px">🏫</span><b>МБОУ СОШ №20</b><span>10а класс · школьный проект</span></div>
+<div class="abh"><span id="logo"></span><b>МБОУ СОШ №20</b><span>10а класс · школьный проект</span></div>
 <h2>О проекте</h2>
-<p class="sub">«ИИ шпаргалка» создана школьниками для школьников, чтобы нейросети помогали учиться, а не заменяли учёбу.</p>
+<p class="sub">«ИИ шпаргалку» сделали школьники для школьников. Нейросеть здесь работает как помощник в учёбе: объясняет темы и проверяет ответы.</p>
 <h3 class="s">Команда проекта</h3>
 <div class="team" id="team"></div>
-<h3 class="s">Отзывы</h3><div class="grid" id="rev"></div>
 <h3 class="s">QR-код сайта</h3><div class="card" style="text-align:center"><img id="qr" alt="QR-код сайта" width="180" height="180"><p>Наведи камеру телефона, чтобы открыть сайт. Можно распечатать для плаката.</p></div>
 <h3 class="s">Зачем мы это сделали</h3>
-<div class="grid">
-<div class="card"><span class="ico">🎯</span><h3>Цель</h3><p>Собрать понятные промпты, которые помогают разобраться в теме, а не списать.</p></div>
-<div class="card"><span class="ico">🤝</span><h3>Принцип</h3><p>ИИ как репетитор: план, объяснение, проверка. Думаешь ты сам.</p></div>
-<div class="card"><span class="ico">💌</span><h3>Присоединяйся</h3><p>Есть свой удачный промпт? Пришли, и мы добавим его на сайт.</p><br><a class="btn sug" style="background:var(--ac);color:#fff" href="mailto:vlad2222olefir@gmail.com?subject=Промпт%20для%20ИИ%20шпаргалки">Предложить промпт</a></div>
+<div class="abt">
+<h3>Цель</h3><p>Собрать понятные промпты, с которыми проще разобраться в теме самому.</p>
+<h3>Принцип</h3><p>ИИ работает как репетитор: составляет план, объясняет, проверяет. Думаешь ты сам.</p>
+<h3>Присоединяйся</h3><p>Есть удачный промпт? Пришли его нам, и мы добавим его на сайт.</p>
+<a class="btn sug" style="background:var(--ac);color:var(--on)" href="mailto:vlad2222olefir@gmail.com?subject=Промпт%20для%20ИИ%20шпаргалки">Предложить промпт</a>
 </div>
 </section>
 </main>
-<footer>🧠 ИИ шпаргалка · проверяйте ответы ИИ по учебникам · 10а, МБОУ СОШ №20<br><br><a href="#making">🛠 Как мы делали проект</a></footer>
+<footer>ИИ шпаргалка · проверяйте ответы ИИ по учебникам · 10а, МБОУ СОШ №20<br><br><a href="#making">Как мы делали проект</a></footer>
 
 <script>
 var P=[
@@ -300,7 +312,7 @@ var P=[
 ["Сочинения","Вступление и вывод","Дай 3 идеи, как начать и как закончить сочинение на тему «[тема]». Только идеи в 1-2 предложениях, писать за меня не нужно."],
 ["Сочинения","Проблема текста","Вот текст: [текст]. Помоги сформулировать главную проблему, позицию автора и мою позицию. Задавай наводящие вопросы по одному."],
 ["Конспекты","Короткий конспект","Сделай конспект по теме «[тема]» для [класс] класса: главные понятия, даты или формулы, 3 примера. Не больше одной страницы."],
-["Конспекты","Карточки","Составь 15 карточек «вопрос — ответ» по теме «[тема]». Сначала выведи только вопросы, ответы покажи по моей просьбе."],
+["Конспекты","Карточки","Составь 15 карточек «вопрос и ответ» по теме «[тема]». Сначала выведи только вопросы, ответы покажи по моей просьбе."],
 ["Конспекты","Сравнительная таблица","Оформи тему «[тема]» в виде таблицы. Столбцы: [что сравниваем]. В конце добавь строку «главное отличие»."],
 ["Конспекты","Конспект из параграфа","Вот текст параграфа: [текст]. Выдели главное в 7 пунктах, затем 5 терминов с определениями."],
 ["Конспекты","Ментальная карта","Построй ментальную карту темы «[тема]» в виде вложенного списка: центр, 4-6 веток, у каждой 2-3 подпункта."],
@@ -386,60 +398,58 @@ var P=[
 ["Организация","Как запоминать","Подскажи 5 способов запоминания для предмета «[предмет]» и объясни, как применить каждый на теме «[тема]»."]
 ];
 var PH=["Объясни проще","Приведи пример","Сделай короче","Задай мне вопрос по теме","Не давай готовый ответ, дай подсказку","Укажи, в чём ты не уверен","Объясни, как для 10-летнего","Покажи ход рассуждений по шагам","Дай ещё один вариант","Теперь проверь меня"];
-var E={"Сочинения":"📝","Конспекты":"📚","Объяснения":"💡","Проверка":"✅","ОГЭ/ЕГЭ":"🎯","Языки":"🌍","Математика":"➗","Проекты":"🚀","Организация":"🗓","История":"🏛","Биология":"🧬","Физика и химия":"⚗️","Обществознание":"⚖️","Литература":"📖","География":"🗺","Информатика":"💻","ОБЖ и технология":"🛠"};
+var E={"Сочинения":"","Конспекты":"","Объяснения":"","Проверка":"","ОГЭ/ЕГЭ":"","Языки":"","Математика":"","Проекты":"","Организация":"","История":"","Биология":"","Физика и химия":"","Обществознание":"","Литература":"","География":"","Информатика":"","ОБЖ и технология":""};
 var fav=[];try{fav=JSON.parse(localStorage.getItem("fav")||"[]")}catch(e){}
 var FORM_URL="";
 var METRIKA_ID=0;
 var LOGO="";
-var TEAM=[["Олефир Владислав","ОВ",""],["Мельник Артур","МА",""],["Комиссаров Александр","КА",""]];
+var TEAM=[["Олефир Владислав","ОВ",""],["Комиссаров Александр","КА",""]];
 var REVIEWS=[];
-var SURVEY=[{q:"Используешь ли ты ИИ для учёбы?",a:[["Да, часто",5],["Иногда",7],["Нет",2]]},{q:"Для чего чаще всего?",a:[["Сочинения и тексты",4],["Объяснение тем",2],["Решение задач",10],["Проверка своих работ",0]]},{q:"Проверяешь ли ты ответы ИИ по учебнику?",a:[["Всегда",0],["Иногда",0],["Никогда",0]]}];
-var STATS=[];
 var cats=Object.keys(E),cur="Все",$=function(i){return document.getElementById(i)};
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function card(p,i){return '<div class="card"><div class="row"><b>'+p[1]+'</b><span><span class="tag">'+p[0]+'</span><button class="fav'+(fav.indexOf(p[1])>-1?' on':'')+'" data-f="'+i+'" title="В избранное">★</button></span></div><pre>'+esc(p[2])+'</pre><div><button class="cp" data-i="'+i+'">Копировать</button> <button class="cp" data-s="'+i+'">Поделиться</button></div></div>'}
+function card(p,i){return '<div class="card"><div class="row"><b>'+p[1]+'</b><span><span class="tag">'+p[0]+'</span><button class="fav'+(fav.indexOf(p[1])>-1?' on':'')+'" data-f="'+i+'" title="В избранное">'+(fav.indexOf(p[1])>-1?"В избранном":"В избранное")+'</button></span></div><pre>'+esc(p[2])+'</pre><div><button class="cp" data-i="'+i+'">Копировать</button> <button class="cp" data-s="'+i+'">Поделиться</button></div></div>'}
 function render(){
  var q=$("q").value.toLowerCase(),h="",n=0;
- $("chips").innerHTML=["Все"].concat(cats).map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+c+'">'+(E[c]||(c==="Избранное"?"⭐":"✨"))+" "+c+'</button>'}).join("");
+ $("chips").innerHTML=["Все"].concat(cats).map(function(c){return '<button class="chip'+(c===cur?' on':'')+'" data-c="'+c+'">'+c+'</button>'}).join("");
  P.forEach(function(p,i){if((cur==="Все"||(cur==="Избранное"?fav.indexOf(p[1])>-1:p[0]===cur))&&(p[1]+p[2]).toLowerCase().indexOf(q)>-1){h+=card(p,i);n++}});
- $("list").innerHTML=h||'<p class="sub">'+(cur==="Избранное"?"Нажми ★ на промпте, чтобы сохранить его здесь.":"Ничего не найдено.")+'</p>';
+ $("list").innerHTML=h||'<p class="sub">'+(cur==="Избранное"?"Нажми «В избранное» на промпте, чтобы сохранить его здесь.":"Ничего не найдено.")+'</p>';
  $("cnt").textContent="Найдено: "+n;pod();
  var fh="";P.forEach(function(p,i){if(fav.indexOf(p[1])>-1)fh+=card(p,i)});
- $("flist").innerHTML=fh||'<p class="sub">Пока пусто. Нажми ★ на любом промпте в <a href="#prompts" style="color:var(--ac)">библиотеке</a>, и он появится здесь.</p>';
+ $("flist").innerHTML=fh||'<p class="sub">Пока пусто. Нажми «В избранное» на любом промпте в <a href="#prompts" style="color:var(--ac)">библиотеке</a>, и он появится здесь.</p>';
 }
 function copy(t,b){
  var old=b.textContent;
- function ok(){ach("copies");b.textContent="Скопировано ✓";b.classList.add("done");setTimeout(function(){b.textContent=old;b.classList.remove("done")},1400)}
+ function ok(){b.textContent="Скопировано";b.classList.add("done");setTimeout(function(){b.textContent=old;b.classList.remove("done")},1400)}
  function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(a)}
  try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}
 }
 document.addEventListener("click",function(e){
  var c=e.target.closest("[data-c]");if(c){cur=c.getAttribute("data-c");render()}
  var k=e.target.closest("[data-k]");if(k){cur=k.getAttribute("data-k");render()}
- var f=e.target.closest("[data-f]");if(f){var nm=P[f.getAttribute("data-f")][1],x=fav.indexOf(nm);if(x>-1)fav.splice(x,1);else fav.push(nm);try{localStorage.setItem("fav",JSON.stringify(fav))}catch(er){}render();chk()}
+ var f=e.target.closest("[data-f]");if(f){var nm=P[f.getAttribute("data-f")][1],x=fav.indexOf(nm);if(x>-1)fav.splice(x,1);else fav.push(nm);try{localStorage.setItem("fav",JSON.stringify(fav))}catch(er){}render();pod()}
  var sh=e.target.closest("[data-s]");if(sh){share(P[sh.getAttribute("data-s")],sh);return}
  var b=e.target.closest(".cp");if(b){var t=b.getAttribute("data-t");copy(t||P[b.getAttribute("data-i")][2],b)}
 });
 $("q").addEventListener("input",render);
 document.querySelectorAll(".sug").forEach(function(a){if(FORM_URL){a.href=FORM_URL;a.target="_blank"}});
 $("n1").textContent=P.length;$("n2").textContent=cats.length;
-$("cats").innerHTML=cats.map(function(c){var n=P.filter(function(p){return p[0]===c}).length;return '<a class="card" href="#prompts" data-k="'+c+'"><span class="ico">'+E[c]+'</span><h3>'+c+'</h3><p>'+n+' промптов</p></a>'}).join("");
+$("cats").innerHTML=cats.map(function(c){var n=P.filter(function(p){return p[0]===c}).length;return '<a class="card" href="#prompts" data-k="'+c+'"><h3>'+c+'</h3><p>'+n+' промптов</p></a>'}).join("");
 $("ph").innerHTML=PH.map(function(t){return '<button class="cp" data-t="'+t+'">'+t+'</button>'}).join("");
 function share(p,b){var u=location.href.split("#")[0],t=p[1]+"\n\n"+p[2]+"\n\nИИ шпаргалка: "+u;
  if(navigator.share){navigator.share({title:p[1],text:t}).catch(function(){})}else copy(t,b)}
-function pod(){var i=Math.floor(Date.now()/864e5)%P.length;$("pod").innerHTML=card(P[i],i)}
+var podI=null;function pod(){var i=podI===null?Math.floor(Date.now()/864e5)%P.length:podI;$("pod").innerHTML=card(P[i],i)}
 function bld(){var g=function(i){return $(i).value.trim()};
  $("bout").textContent="Я ученик "+g("b1")+" класса."+(g("b2")?" Предмет: "+g("b2")+".":"")+(g("b3")?" Тема: «"+g("b3")+"».":"")+" Мне нужно: "+g("b4")+". Формат ответа: "+g("b5")+"."+($("b6").checked?" Не давай готовый ответ, помогай подсказками и вопросами.":"")+" Если не хватает информации, сначала задай мне уточняющий вопрос."}
 document.querySelectorAll("#bld input,#bld select").forEach(function(el){el.addEventListener("input",bld)});
-$("bcp").onclick=function(){copy($("bout").textContent,$("bcp"));ach("builds")};bld();
-function qz(){var n=document.querySelectorAll(".qz:checked").length;$("qbar").style.width=(n/6*100)+"%";if(n===6)ach("perfect");
+$("bcp").onclick=function(){copy($("bout").textContent,$("bcp"))};bld();
+function qz(){var n=document.querySelectorAll(".qz:checked").length;$("qbar").style.width=(n/6*100)+"%";
  $("qres").textContent=n+" из 6: "+(n<3?"слабовато. Добавь класс, тему и формат ответа.":n<5?"неплохо. Добавь ограничения или пример.":"отлично, такой промпт даст точный ответ.")}
 document.querySelectorAll(".qz").forEach(function(c){c.addEventListener("change",qz)});
 var EX=[
 ["Расскажи про Великую Отечественную войну","Длинный общий рассказ обо всей войне: сложно выбрать главное.","Я ученик 9 класса. Составь план ответа на 5 минут по теме «Начальный период войны, 1941 год»: 5 пунктов, по одному факту в каждом.","1. Нападение 22 июня. 2. Оборона Брестской крепости. 3. Смоленское сражение. 4. Битва за Москву. 5. Срыв плана быстрой войны."],
 ["Реши уравнение x²−5x+6=0","Ответ: x=2 и x=3. Ты ничему не научился.","Я в 8 классе. Не давай ответ. Какой первый шаг в решении x²−5x+6=0? Подскажи и дождись моего ответа.","Какие два числа в сумме дают 5, а в произведении 6? Попробуй найти их и напиши мне."],
-["Исправь текст","Ответ переписывает весь текст, ты не видишь, где ошибся.","Исправь ошибки в моём тексте на английском (уровень B1) и объясни каждое правило одним предложением. Весь текст не переписывай.","Ошибка: «I am go» → «I go» или «I am going». После am нужна форма с -ing."]];
-$("ex").innerHTML=EX.map(function(x){return '<div class="grid"><div class="card bad"><b>❌ '+x[0]+'</b><p>ИИ: '+x[1]+'</p></div><div class="card good"><b>✅ '+x[2]+'</b><p>ИИ: '+x[3]+'</p></div></div>'}).join("");
+["Исправь текст","Ответ переписывает весь текст, ты не видишь, где ошибся.","Исправь ошибки в моём тексте на английском (уровень B1) и объясни каждое правило одним предложением. Весь текст не переписывай.","Ошибка: «I am go» нужно исправить на «I go» или «I am going». После am нужна форма с -ing."]];
+$("ex").innerHTML=EX.map(function(x){return '<div class="grid"><div class="card bad"><b>'+x[0]+'</b><p>ИИ: '+x[1]+'</p></div><div class="card good"><b>'+x[2]+'</b><p>ИИ: '+x[3]+'</p></div></div>'}).join("");
 var xd="";try{xd=localStorage.getItem("exd")||""}catch(e){}
 function xl(){var v=$("exd").value;try{localStorage.setItem("exd",v)}catch(e){}
  var d=v?Math.ceil((new Date(v)-new Date())/864e5):null;
@@ -447,30 +457,31 @@ function xl(){var v=$("exd").value;try{localStorage.setItem("exd",v)}catch(e){}
 $("exd").value=xd;$("exd").oninput=xl;xl();
 $("team").innerHTML=TEAM.map(function(m){return '<div class="card"><div class="ava">'+(m[2]?'<img src="'+m[2]+'" alt="'+m[0]+'">':m[1])+'</div><h3>'+m[0]+'</h3><p>10а класс</p></div>'}).join("");
 if(LOGO)$("logo").innerHTML='<img src="'+LOGO+'" alt="Логотип" style="height:60px">';
-$("rev").innerHTML=REVIEWS.length?REVIEWS.map(function(v){return '<div class="card"><p>«'+v[0]+'»</p><br><b>— '+v[1]+'</b></div>'}).join(""):'<div class="card"><p>Отзывов пока нет. Будь первым: напиши нам, помог ли тебе сайт.</p><br><a class="btn sug" style="background:var(--ac);color:#fff" href="mailto:vlad2222olefir@gmail.com?subject=Отзыв%20об%20ИИ%20шпаргалке">Оставить отзыв</a></div>';
 if(METRIKA_ID){window.ym=window.ym||function(){(ym.a=ym.a||[]).push(arguments)};ym.l=+new Date();var ms=document.createElement("script");ms.async=1;ms.src="https://mc.yandex.ru/metrika/tag.js";ms.onload=function(){ym(METRIKA_ID,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,hash:true})};document.head.appendChild(ms)}
-var NAV=[["home","🏠","Главная"],["prompts","💬","Промпты"],["fav","⭐","Избранное"],["tools","🛠","Инструменты"],["exam","🎯","Экзамены"],["gloss","📖","Словарь"],["ach","🏆","Достижения"],["results","📊","Результаты"],["print","🖨","Печать"],["how","🧭","Как пользоваться"],["honesty","🤝","Честно"],["teachers","🍎","Учителям"],["faq","❓","Вопросы"],["about","ℹ️","О проекте"]];
+var NAV=[["home","","Главная"],["prompts","","Промпты"],["fav","","Избранное"],["tools","","Инструменты"],["exam","","Экзамены"],["gloss","","Словарь"],["how","","Как пользоваться"],["honesty","","Честно"],["teachers","","Учителям"],["faq","","Вопросы"],["about","","О проекте"]];
 $("drl").innerHTML=NAV.map(function(x){return '<a href="#'+x[0]+'" data-p="'+x[0]+'"><span>'+x[1]+'</span> '+x[2]+'</a>'}).join("");
 function closeAll(){["dr","tp","ov"].forEach(function(i){$(i).classList.remove("open")});document.body.style.overflow=""}
 function openP(id){closeAll();$(id).classList.add("open");$("ov").classList.add("open");document.body.style.overflow="hidden"}
 $("mb").onclick=function(){openP("dr")};$("fp").onclick=function(){openP("tp")};$("drth").onclick=function(){openP("tp")};
 $("drx").onclick=$("tpx").onclick=$("ov").onclick=closeAll;$("drl").addEventListener("click",closeAll);
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
-var ACC=[["Фиолет",255,300],["Синий",215,190],["Бирюза",175,145],["Зелёный",140,95],["Оранжевый",22,45],["Красный",355,20],["Розовый",325,285]];
+var ACC=[["Шалфей","#2f6b59","#d3e8dc","#8fd3b6","#1d3a30"],["Морской","#2a628f","#d2e4f2","#8dc3ee","#1a3447"],["Персик","#a8481f","#f6dccb","#f4a784","#402619"],["Олива","#5b6a1c","#e3e8bf","#c6d46f","#343b16"],["Слива","#8a3a6b","#efd5e5","#e8a6d0","#3b2134"],["Графит","#38414f","#dadfe7","#bcc6da","#272d39"]];
 var wv=encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40"><path d="M0 20Q20 0 40 20T80 20" fill="none" stroke="#888" stroke-opacity=".3" stroke-width="2"/></svg>');
-var WP=[["Без обоев","linear-gradient(transparent,transparent)"],["Закат","linear-gradient(160deg,rgba(255,122,89,.3),rgba(255,201,87,.18) 50%,rgba(217,70,239,.25))"],["Океан","linear-gradient(160deg,rgba(14,165,233,.3),rgba(20,184,166,.2) 55%,rgba(99,102,241,.25))"],["Лес","linear-gradient(160deg,rgba(34,197,94,.28),rgba(132,204,22,.16) 55%,rgba(20,184,166,.22))"],["Конфетти","linear-gradient(160deg,rgba(244,114,182,.3),rgba(167,139,250,.22) 55%,rgba(96,165,250,.22))"],["Точки","radial-gradient(rgba(127,127,127,.3) 1.6px,transparent 1.7px) 0 0/22px 22px"],["Клетка","linear-gradient(rgba(127,127,127,.15) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(127,127,127,.15) 1px,transparent 1px) 0 0/28px 28px"],["Волны","url(data:image/svg+xml,"+wv+") 0 0/80px 40px"]];
+var WP=[["Без обоев","linear-gradient(transparent,transparent)"],["Клетка","linear-gradient(rgba(127,127,127,.15) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(127,127,127,.15) 1px,transparent 1px) 0 0/28px 28px"],["Волны","url(data:image/svg+xml,"+wv+") 0 0/80px 40px"]];
 var TH={m:"auto",a:0,w:0};try{var tt=JSON.parse(localStorage.getItem("th"));if(tt)TH=Object.assign(TH,tt)}catch(e){}
 function dk(){return TH.m==="dark"||(TH.m==="auto"&&matchMedia("(prefers-color-scheme:dark)").matches)}
 function apply(){var R=document.documentElement,d=dk(),a=ACC[TH.a]||ACC[0],h=a[1];
  if(TH.m==="auto")R.removeAttribute("data-theme");else R.setAttribute("data-theme",TH.m);
- R.style.setProperty("--ac",d?"hsl("+h+" 95% 78%)":"hsl("+h+" 75% 52%)");
- R.style.setProperty("--ac2",d?"hsl("+h+" 35% 24%)":"hsl("+h+" 100% 95%)");
- R.style.setProperty("--g","linear-gradient(135deg,hsl("+h+" 80% 55%),hsl("+a[2]+" 85% 58%))");
- R.style.setProperty("--bt","hsl("+h+" 75% 48%)");
+ var ac=d?a[3]:a[1],tn=d?a[4]:a[2];
+ R.style.setProperty("--ac",ac);R.style.setProperty("--ac2",tn);R.style.setProperty("--g","var(--ac)");R.style.setProperty("--bt","var(--ac)");
+ R.style.setProperty("--bg",d?"color-mix(in srgb,"+ac+" 7%,#111315)":"color-mix(in srgb,"+tn+" 38%,#f6f3ec)");
+ R.style.setProperty("--card",d?"color-mix(in srgb,"+ac+" 11%,#171b1d)":"color-mix(in srgb,"+tn+" 16%,#fbf9f4)");
+ R.style.setProperty("--bd",d?"color-mix(in srgb,"+ac+" 32%,#2b3034)":"color-mix(in srgb,"+ac+" 30%,#d9d4c8)");
+ R.style.setProperty("--tx",d?"#ecefec":"#1d2220");R.style.setProperty("--mut",d?"#9ba6a0":"#566059");R.style.setProperty("--on",d?"#111315":"#fff");
  R.style.setProperty("--wp",(WP[TH.w]||WP[0])[1]);
  try{localStorage.setItem("th",JSON.stringify(TH))}catch(e){}
- $("seg").innerHTML=[["auto","🌗 Авто"],["light","☀️ Светлая"],["dark","🌙 Тёмная"]].map(function(x){return '<button data-m="'+x[0]+'" class="'+(TH.m===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
- $("sw").innerHTML=ACC.map(function(c,i){return '<button data-a="'+i+'" title="'+c[0]+'" class="'+(TH.a===i?"on":"")+'" style="background:linear-gradient(135deg,hsl('+c[1]+' 80% 55%),hsl('+c[2]+' 85% 58%))"></button>'}).join("");
+ $("seg").innerHTML=[["auto","Авто"],["light","Светлая"],["dark","Тёмная"]].map(function(x){return '<button data-m="'+x[0]+'" class="'+(TH.m===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("");
+ $("sw").innerHTML=ACC.map(function(c,i){return '<button data-a="'+i+'" title="'+c[0]+'" class="'+(TH.a===i?"on":"")+'" style="background:'+c[1]+'"></button>'}).join("");
  $("wps").innerHTML="";WP.forEach(function(w,i){var b=document.createElement("button");b.setAttribute("data-w",i);b.textContent=w[0];b.style.background=w[1]+",var(--bg)";if(TH.w===i)b.className="on";$("wps").appendChild(b)})}
 $("tp").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
  if(b.hasAttribute("data-m"))TH.m=b.getAttribute("data-m");
@@ -483,32 +494,23 @@ matchMedia("(prefers-color-scheme:dark)").addEventListener("change",function(){i
 apply();
 var GL=[["Промпт","Запрос к ИИ: текст, по которому нейросеть понимает, что нужно сделать."],["Нейросеть","Компьютерная модель, которая учится на больших объёмах данных находить закономерности."],["Языковая модель","Нейросеть, которая работает с текстом: объясняет, продолжает и пишет ответы."],["Чат-бот","Программа, с которой общаются в формате переписки."],["Галлюцинация","Когда ИИ уверенно выдаёт неверную информацию, например несуществующую цитату."],["Токен","Небольшая часть текста (слово или его кусок), на которые ИИ разбивает запрос."],["Контекст","Всё, что ИИ учитывает в текущем диалоге: твои сообщения и его ответы."],["Данные для обучения","Тексты и другая информация, на которых нейросеть училась."],["Предвзятость","Перекос в ответах ИИ из-за перекосов в данных, на которых он учился."],["Плагиат","Выдача чужой работы или текста ИИ за свою без указания источника."],["Дипфейк","Поддельное фото, видео или голос, созданные нейросетью."],["Алгоритм","Последовательность шагов для решения задачи."],["Персональные данные","Информация о человеке: имя, адрес, телефон. Не вводи их в чат с ИИ."]];
 $("gl").innerHTML=GL.map(function(g){return '<div class="card"><h3>'+g[0]+'</h3><p>'+g[1]+'</p></div>'}).join("");
-var AC={};try{AC=JSON.parse(localStorage.getItem("ac")||"{}")}catch(e){}
-var BADGES=[["🥇","Первый шаг","Скопируй первый промпт",function(){return AC.copies>=1}],["📋","Копировальщик","Скопируй промпты 10 раз",function(){return AC.copies>=10}],["⭐","Коллекционер","Добавь 5 промптов в избранное",function(){return fav.length>=5}],["🛠","Конструктор","Скопируй промпт из конструктора",function(){return AC.builds>=1}],["✅","Отличный промпт","Набери 6 из 6 в тесте",function(){return AC.perfect>=1}],["🍅","Помидорка","Закончи один рабочий отрезок в таймере",function(){return AC.pomo>=1}],["🧭","Исследователь","Открой 8 разделов сайта",function(){return (AC.vis||[]).length>=8}]];
 function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},2600)}
-function bdg(){var g=AC.got||[];$("achs").textContent="Получено: "+g.length+" из "+BADGES.length;$("bdg").innerHTML=BADGES.map(function(b){return '<div class="card bdg'+(g.indexOf(b[1])<0?' lock':'')+'"><span class="ico">'+b[0]+'</span><h3>'+b[1]+'</h3><p>'+b[2]+'</p></div>'}).join("")}
-function chk(){AC.got=AC.got||[];BADGES.forEach(function(b){if(b[3]()&&AC.got.indexOf(b[1])<0){AC.got.push(b[1]);toast("🏆 Достижение: "+b[1])}});try{localStorage.setItem("ac",JSON.stringify(AC))}catch(e){}bdg()}
-function ach(k){AC[k]=(AC[k]||0)+1;chk()}
 function ea(t){return esc(t).replace(/"/g,"&quot;")}
 function eh(){var a=$("e1").value.trim()||"[задание]",b=$("e2").value.trim()||"[мой ответ]";$("eout").textContent="Вот задание: "+a+"\n\nВот мой ответ: "+b+"\n\nНайди ошибки и объясни каждую. Не давай готовый правильный ответ: подскажи, как исправить самому. В конце назови тему, которую мне стоит повторить."}
 ["e1","e2"].forEach(function(i){$(i).addEventListener("input",eh)});$("ecp").onclick=function(){copy($("eout").textContent,$("ecp"))};eh();
 function prep(){var s=$("c1").value.trim()||"[предмет]",t=$("c2").value.trim()||"[тема]";
- var st=[["Объяснение","Объясни простыми словами тему «"+t+"» по предмету «"+s+"». Выдели главное и приведи пример. В конце задай мне вопрос."],["Карточки","Составь 10 карточек «вопрос — ответ» по теме «"+t+"» ("+s+"). Сначала покажи только вопросы."],["Тест","Проведи со мной тест из 8 вопросов по теме «"+t+"» ("+s+"): по одному вопросу, после ответа объясняй ошибку."],["Работа над ошибками","Вот вопросы, в которых я ошибся: [список]. Составь короткий план повторения на 2 дня."]];
+ var st=[["Объяснение","Объясни простыми словами тему «"+t+"» по предмету «"+s+"». Выдели главное и приведи пример. В конце задай мне вопрос."],["Карточки","Составь 10 карточек «вопрос и ответ» по теме «"+t+"» ("+s+"). Сначала покажи только вопросы."],["Тест","Проведи со мной тест из 8 вопросов по теме «"+t+"» ("+s+"): по одному вопросу, после ответа объясняй ошибку."],["Работа над ошибками","Вот вопросы, в которых я ошибся: [список]. Составь короткий план повторения на 2 дня."]];
  $("cout").innerHTML=st.map(function(x,i){return '<div class="card" style="margin-top:10px"><b>Шаг '+(i+1)+'. '+x[0]+'</b><pre>'+esc(x[1])+'</pre><button class="cp" data-t="'+ea(x[1])+'">Копировать</button></div>'}).join("")}
 ["c1","c2"].forEach(function(i){$(i).addEventListener("input",prep)});prep();
 var pm={t:1500,m:0,id:0};
 function pd(){$("pt").textContent=("0"+Math.floor(pm.t/60)).slice(-2)+":"+("0"+pm.t%60).slice(-2);$("pmode").textContent=pm.m?"Отдых":"Работа"}
-$("pgo").onclick=function(){if(pm.id){clearInterval(pm.id);pm.id=0;this.textContent="▶ Старт";return}this.textContent="⏸ Пауза";pm.id=setInterval(function(){pm.t--;if(pm.t<=0){if(!pm.m)ach("pomo");pm.m=1-pm.m;pm.t=pm.m?300:1500;toast(pm.m?"🍅 Время отдыха!":"💪 Снова за работу!")}pd()},1000)};
-$("prs").onclick=function(){clearInterval(pm.id);pm={t:1500,m:0,id:0};$("pgo").textContent="▶ Старт";pd()};pd();
+$("pgo").onclick=function(){if(pm.id){clearInterval(pm.id);pm.id=0;this.textContent="Старт";return}this.textContent="Пауза";pm.id=setInterval(function(){pm.t--;if(pm.t<=0){pm.m=1-pm.m;pm.t=pm.m?300:1500;toast(pm.m?"Время отдыха!":"Снова за работу!")}pd()},1000)};
+$("prs").onclick=function(){clearInterval(pm.id);pm={t:1500,m:0,id:0};$("pgo").textContent="Старт";pd()};pd();
 $("fexp").onclick=function(){var t=P.filter(function(p){return fav.indexOf(p[1])>-1}).map(function(p){return p[1]+" ("+p[0]+")\n"+p[2]}).join("\n\n---\n\n")||"Избранное пусто";var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));a.download="izbrannoe.txt";document.body.appendChild(a);a.click();a.remove()};
-$("sv").innerHTML=SURVEY.map(function(q){var t=q.a.reduce(function(x,y){return x+y[1]},0);return '<div class="card" style="margin-bottom:12px"><b>'+q.q+'</b>'+(t?q.a.map(function(o){var p=Math.round(o[1]/t*100);return '<div style="margin-top:10px"><div class="row"><span>'+o[0]+'</span><b>'+p+'% ('+o[1]+')</b></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'}).join(""):'<p>Данных пока нет: они появятся после опроса.</p>')+'</div>'}).join("");
-$("st").innerHTML=STATS.length?STATS.map(function(x){return '<div class="card"><span class="ico">📈</span><h3>'+x[1]+'</h3><p>'+x[0]+'</p></div>'}).join(""):'<div class="card"><p>Здесь появятся данные о посещениях после подключения счётчика.</p></div>';
-var PK=["План сочинения","Короткий конспект","Объясни просто","Тест из 10 вопросов","Задача с подсказками","Найди мои ошибки","План подготовки","Разбор задания"];
-$("psheet").innerHTML='<h3 style="margin-top:0">🧠 ИИ шпаргалка: главные промпты</h3>'+P.filter(function(p){return PK.indexOf(p[1])>-1}).map(function(p){return '<p><b>'+p[1]+'</b><br>'+esc(p[2])+'</p>'}).join("");
 $("gs").addEventListener("input",function(){var q=this.value.trim().toLowerCase(),h="";if(q.length>1){
  NAV.forEach(function(x){if(x[2].toLowerCase().indexOf(q)>-1)h+='<a href="#'+x[0]+'">'+x[1]+' '+x[2]+'</a>'});
- var k=0;P.forEach(function(p,i){if(k<6&&(p[1]+p[2]).toLowerCase().indexOf(q)>-1){k++;h+='<a href="#prompts" data-pq="'+i+'">💬 '+p[1]+'</a>'}});
- GL.forEach(function(g){if((g[0]+g[1]).toLowerCase().indexOf(q)>-1)h+='<a href="#gloss">📖 '+g[0]+'</a>'})}
+ var k=0;P.forEach(function(p,i){if(k<6&&(p[1]+p[2]).toLowerCase().indexOf(q)>-1){k++;h+='<a href="#prompts" data-pq="'+i+'">'+p[1]+'</a>'}});
+ GL.forEach(function(g){if((g[0]+g[1]).toLowerCase().indexOf(q)>-1)h+='<a href="#gloss">'+g[0]+'</a>'})}
  $("gsr").innerHTML=h||(q.length>1?'<p class="sub" style="padding:0 12px">Ничего не найдено</p>':"")});
 $("gsr").addEventListener("click",function(e){var a=e.target.closest("[data-pq]");if(a){$("q").value=P[a.getAttribute("data-pq")][1];cur="Все";render()}closeAll()});
 var dp=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;$("inst").style.display="block"});
@@ -518,11 +520,23 @@ function route(){
  var h=(location.hash||"#home").slice(1);if(!$(h))h="home";
  document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===h)});
  document.querySelectorAll("a[data-p]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-p")===h)});
- window.scrollTo(0,0);closeAll();AC.vis=AC.vis||[];if(AC.vis.indexOf(h)<0){AC.vis.push(h);chk()}
+ window.scrollTo(0,0);closeAll();
  if(h==="about")$("qr").src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data="+encodeURIComponent(location.href.split("#")[0]);
 }
 window.addEventListener("hashchange",route);
 render();route();
+var DM=[["План сочинения","Составь план сочинения по теме «T». Текст не пиши.","План сочинения по теме «T»:\n1. Вступление: чем тема важна и какой вопрос в ней главный.\n2. Тезис: одна мысль, на которой держится вся работа.\n3. Аргумент 1 с примером из текста.\n4. Аргумент 2 с другим примером.\n5. Вывод: возвращаемся к тезису.\nНапиши вступление сам и пришли мне, я подскажу, что улучшить."],["Объяснение","Объясни простыми словами тему «T». Приведи пример и задай мне вопрос.","Давай разберём «T» по шагам.\nГлавное: сначала выделим три ключевые идеи темы, потом свяжем их друг с другом.\nПример: возьмём ситуацию из жизни и посмотрим, как эти идеи в ней работают.\nВопрос тебе: какую из трёх идей ты мог бы объяснить другу своими словами?"],["Мини-тест","Проведи со мной тест по теме «T»: один вопрос за раз, после ответа разбирай ошибку.","Вопрос 1 из 5 по теме «T».\nОтветь своими словами, без подглядывания. После ответа я скажу, что верно, где ошибка и что стоит повторить."]];
+var dsel=0,dtm=0;$("rnd").onclick=function(){var n;do{n=Math.floor(Math.random()*P.length)}while(n===podI&&P.length>1);podI=n;pod()};$("tryb").onclick=function(){$("dwrap").scrollIntoView({behavior:"smooth"})};
+function skel(n){var h="";for(var i=0;i<n;i++)h+='<div class="card"><div class="sk" style="width:45%;height:18px"></div><div class="sk"></div><div class="sk" style="width:80%"></div></div>';return h}
+$("dk").innerHTML=DM.map(function(d,i){return '<button class="chip'+(i===dsel?' on':'')+'" data-d="'+i+'">'+d[0]+'</button>'}).join("");
+$("dk").addEventListener("click",function(e){var b=e.target.closest("[data-d]");if(!b)return;dsel=+b.getAttribute("data-d");[].forEach.call($("dk").children,function(c,i){c.classList.toggle("on",i===dsel)})});
+$("dgo").onclick=function(){var t=$("dt").value.trim()||"[тема]",d=DM[dsel],full=d[2].split("T").join(t);clearInterval(dtm);
+ $("dout").innerHTML='<p class="q">Твой промпт: '+esc(d[1].split("T").join(t))+'</p><div id="dsk"><div class="sk" style="width:70%"></div><div class="sk"></div><div class="sk" style="width:55%"></div></div><pre id="dtx"></pre><p class="note">Пример ответа написан заранее для показа. Настоящий ИИ ответит по-своему, и его ответ нужно проверять.</p>';
+ setTimeout(function(){var k=0,p=$("dtx");if(!p)return;$("dsk").remove();if(matchMedia("(prefers-reduced-motion:reduce)").matches){p.textContent=full;return}
+  dtm=setInterval(function(){k+=2;p.textContent=full.slice(0,k);if(k>=full.length)clearInterval(dtm)},22)},900)};
+var SKI=["pod","cats","list"],SKV={};
+SKI.forEach(function(id){var e=$(id);if(e){SKV[id]=e.innerHTML;e.innerHTML=skel(id==="cats"?4:3)}});
+setTimeout(function(){SKI.forEach(function(id){var e=$(id);if(e&&e.querySelector(".sk"))e.innerHTML=SKV[id]})},600);
 </script>
 </body>
 </html>
